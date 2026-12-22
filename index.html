@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassRescue | AI Timetable Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <span class="brand-icon">✦</span>
+            <div>
+                <h2>ClassRescue</h2>
+                <small>Smart Timetable Manager</small>
+            </div>
+        </div>
+
+        <p class="menu-label">WORKSPACE</p>
+
+        <nav>
+            <a href="#dashboard" class="nav-link active">▦ Dashboard</a>
+            <a href="#timetable" class="nav-link">▤ Timetable</a>
+            <a href="#disruption" class="nav-link">⚡ Disruptions</a>
+            <a href="#history" class="nav-link">◷ Change History</a>
+            <a href="#notifications" class="nav-link">♧ Notifications</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="status-dot"></div>
+            <span>System operational</span>
+        </div>
+    </aside>
+
+    <!-- Main content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Manage today's academic schedule.</p>
+            </div>
+            <div class="profile">
+                <span>👤</span>
+                <div>
+                    <strong>Coordinator</strong>
+                    <small>Administrator</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard">
+
+            <div class="welcome">
+                <div>
+                    <span class="eyebrow">ACADEMIC MANAGEMENT</span>
+                    <h2>Good day, Coordinator 👋</h2>
+                    <p>Here's what's happening with today's timetable.</p>
+                </div>
+                <div class="date-box" id="todayDate"></div>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <span>Total Lectures</span>
+                    <h2 id="totalLectures">4</h2>
+                    <small>Today's scheduled classes</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Faculty Members</span>
+                    <h2>4</h2>
+                    <small>Available faculty records</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Disruptions</span>
+                    <h2 id="disruptionCount">0</h2>
+                    <small>Reported today</small>
+                </div>
+
+                <div class="stat-card">
+                    <span>Changes Made</span>
+                    <h2 id="changeCount">0</h2>
+                    <small>Approved timetable changes</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Disruption input -->
+        <section id="disruption" class="panel disruption-panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">AI ASSISTANT</span>
+                    <h2>Report a disruption</h2>
+                    <p>Describe the problem in everyday language.</p>
+                </div>
+                <span class="ai-badge">✦ AI Powered</span>
+            </div>
+
+            <textarea
+                id="disruptionInput"
+                placeholder="Example: Patil sir is on leave after 11..."
+            ></textarea>
+
+            <div class="input-footer">
+                <small>Describe an unavailable teacher, room or laboratory.</small>
+                <button class="primary-btn" id="analyzeBtn" onclick="analyzeDisruption()">
+                    ✦ Analyze disruption
+                </button>
+            </div>
+
+            <div id="analysisResult"></div>
+
+        </section>
+
+        <!-- Timetable -->
+        <section id="timetable" class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">DAILY SCHEDULE</span>
+                    <h2>Today's Timetable</h2>
+                    <p>Changes are highlighted in green.</p>
+                </div>
+                <span class="live-badge">● Live Schedule</span>
+            </div>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>TIME</th>
+                            <th>CLASS</th>
+                            <th>SUBJECT</th>
+                            <th>FACULTY</th>
+                            <th>ROOM</th>
+                            <th>STATUS</th>
+                        </tr>
+                    </thead>
+                    <tbody id="timetableBody"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- History -->
+        <section id="history" class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">ACTIVITY LOG</span>
+                    <h2>Change History</h2>
+                    <p>Track all approved timetable changes.</p>
+                </div>
+            </div>
+
+            <div id="historyList" class="history-list">
+                <p class="empty-state">No timetable changes yet.</p>
+            </div>
+
+        </section>
+
+        <!-- Notifications -->
+        <section id="notifications" class="panel">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">COMMUNICATION</span>
+                    <h2>Student Notifications</h2>
+                    <p>Notices generated for timetable changes.</p>
+                </div>
+            </div>
+
+            <div id="notificationList">
+                <p class="empty-state">No notifications generated yet.</p>
+            </div>
+
+        </section>
+
+        <footer>
+            ClassRescue © 2026 · Intelligent Academic Scheduling
+        </footer>
+
+    </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
